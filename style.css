@@ -1,0 +1,573 @@
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+
+    background:
+        radial-gradient(circle at top left, #ffdce8, transparent 40%),
+        radial-gradient(circle at bottom right, #e8d8ff, transparent 40%),
+        linear-gradient(135deg, #fff7fa, #f8efff);
+
+    color: #3d3037;
+
+    overflow: hidden;
+}
+
+
+/* ============================= */
+/* SCREEN */
+/* ============================= */
+
+.screen {
+    position: fixed;
+
+    width: 100%;
+    height: 100%;
+
+    top: 0;
+    left: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: scale(1.03);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease,
+        visibility 0.7s;
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+
+/* ============================= */
+/* OPENING */
+/* ============================= */
+
+.opening-card {
+    text-align: center;
+
+    padding: 55px 45px;
+
+    width: min(90%, 500px);
+
+    background: rgba(255, 255, 255, 0.55);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+
+    border-radius: 30px;
+
+    box-shadow:
+        0 25px 70px rgba(120, 70, 100, 0.15);
+}
+
+.small-heart {
+    font-size: 60px;
+
+    color: #d86b91;
+
+    margin-bottom: 10px;
+
+    animation: heartbeat 2s infinite;
+}
+
+.opening-card h1 {
+    font-family: "DM Serif Display", serif;
+
+    font-size: clamp(45px, 8vw, 70px);
+
+    font-weight: 400;
+
+    color: #533945;
+
+    margin-bottom: 10px;
+}
+
+.opening-card p {
+    font-size: 16px;
+
+    color: #806873;
+
+    margin-bottom: 35px;
+}
+
+
+/* ============================= */
+/* BUTTON */
+/* ============================= */
+
+.main-button {
+    border: none;
+
+    padding: 15px 32px;
+
+    border-radius: 50px;
+
+    background: #d86b91;
+
+    color: white;
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    box-shadow: 0 10px 25px rgba(216, 107, 145, 0.3);
+
+    transition: all 0.3s ease;
+}
+
+.main-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 15px 30px rgba(216, 107, 145, 0.4);
+}
+
+
+/* ============================= */
+/* PHOTO SECTION */
+/* ============================= */
+
+.photo-container {
+    width: min(90%, 700px);
+
+    text-align: center;
+}
+
+.photo-number {
+    font-size: 13px;
+
+    color: #8c707b;
+
+    margin-bottom: 15px;
+}
+
+.photo-frame {
+    width: 100%;
+
+    height: min(70vh, 650px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px;
+
+    background: rgba(255, 255, 255, 0.6);
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 25px 70px rgba(80, 50, 70, 0.2);
+
+    backdrop-filter: blur(15px);
+
+    overflow: hidden;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    border-radius: 18px;
+
+    transition: opacity 0.4s ease;
+}
+
+.photo-controls {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    margin-top: 20px;
+}
+
+.circle-button {
+    width: 45px;
+    height: 45px;
+
+    border-radius: 50%;
+
+    border: none;
+
+    background: rgba(255, 255, 255, 0.75);
+
+    color: #694653;
+
+    font-size: 30px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.circle-button:hover {
+    transform: scale(1.1);
+
+    background: white;
+}
+
+.photo-hint {
+    margin-top: 15px;
+
+    font-size: 13px;
+
+    color: #967a85;
+}
+
+
+/* ============================= */
+/* QUESTION */
+/* ============================= */
+
+.question-card {
+    position: relative;
+
+    width: min(90%, 550px);
+
+    padding: 60px 40px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.62);
+
+    backdrop-filter: blur(20px);
+
+    border-radius: 35px;
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+
+    box-shadow:
+        0 30px 80px rgba(90, 50, 70, 0.18);
+}
+
+.question-heart {
+    font-size: 55px;
+
+    color: #d86b91;
+
+    margin-bottom: 15px;
+}
+
+.question-card h2 {
+    font-family: "DM Serif Display", serif;
+
+    font-size: clamp(35px, 7vw, 55px);
+
+    font-weight: 400;
+
+    color: #4d3540;
+
+    margin-bottom: 10px;
+}
+
+.question-card p {
+    color: #8c707b;
+
+    font-size: 14px;
+
+    margin-bottom: 40px;
+}
+
+.answer-area {
+    position: relative;
+
+    width: 100%;
+    height: 90px;
+}
+
+.yes-button,
+.no-button {
+    position: absolute;
+
+    top: 20px;
+
+    padding: 13px 28px;
+
+    border-radius: 50px;
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.yes-button {
+    left: 25%;
+
+    transform: translateX(-50%);
+
+    border: none;
+
+    background: #d86b91;
+
+    color: white;
+
+    box-shadow: 0 10px 25px rgba(216, 107, 145, 0.25);
+}
+
+.yes-button:hover {
+    transform: translateX(-50%) scale(1.06);
+}
+
+.no-button {
+    left: 75%;
+
+    transform: translateX(-50%);
+
+    background: white;
+
+    border: 1px solid #e5cbd5;
+
+    color: #735864;
+}
+
+
+/* ============================= */
+/* FINAL SCREEN */
+/* ============================= */
+
+.final-card {
+    width: min(90%, 550px);
+
+    text-align: center;
+
+    padding: 55px 40px;
+
+    background: rgba(255, 255, 255, 0.65);
+
+    backdrop-filter: blur(20px);
+
+    border-radius: 35px;
+
+    box-shadow:
+        0 30px 80px rgba(90, 50, 70, 0.18);
+}
+
+.big-heart {
+    font-size: 70px;
+
+    animation: heartbeat 1.5s infinite;
+}
+
+.final-card h1 {
+    font-family: "DM Serif Display", serif;
+
+    font-size: 55px;
+
+    font-weight: 400;
+
+    margin-top: 10px;
+
+    color: #4d3540;
+}
+
+.angry-text {
+    font-size: 28px;
+
+    font-weight: 600;
+
+    margin-top: 10px;
+
+    color: #d94b63;
+}
+
+.final-message {
+    margin-top: 15px;
+
+    color: #8c707b;
+
+    font-size: 14px;
+}
+
+
+/* ============================= */
+/* SOCIAL MEDIA */
+/* ============================= */
+
+.social-container {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 18px;
+
+    margin-top: 35px;
+}
+
+.social {
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    text-decoration: none;
+
+    color: white;
+
+    font-weight: 600;
+
+    font-size: 20px;
+
+    transition: 0.3s;
+}
+
+.social:hover {
+    transform: translateY(-5px) scale(1.08);
+}
+
+.facebook {
+    background: #1877f2;
+}
+
+.instagram {
+    background: linear-gradient(
+        135deg,
+        #833ab4,
+        #fd1d1d,
+        #fcb045
+    );
+}
+
+.snapchat {
+    background: #f7e600;
+
+    color: #111;
+}
+
+.social-hint {
+    margin-top: 15px;
+
+    font-size: 12px;
+
+    color: #9a7e89;
+}
+
+
+/* ============================= */
+/* HEART ANIMATION */
+/* ============================= */
+
+.hearts::before,
+.hearts::after {
+    content: "♡";
+
+    position: fixed;
+
+    font-size: 30px;
+
+    color: rgba(216, 107, 145, 0.15);
+
+    animation: floatingHeart 7s linear infinite;
+}
+
+.hearts::before {
+    left: 10%;
+    bottom: -50px;
+}
+
+.hearts::after {
+    right: 15%;
+    bottom: -50px;
+
+    animation-delay: 3s;
+}
+
+
+/* ============================= */
+/* ANIMATIONS */
+/* ============================= */
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+@keyframes floatingHeart {
+
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(25deg);
+        opacity: 0;
+    }
+}
+
+
+/* ============================= */
+/* MOBILE */
+/* ============================= */
+
+@media (max-width: 600px) {
+
+    .opening-card,
+    .question-card,
+    .final-card {
+        padding: 45px 25px;
+    }
+
+    .photo-frame {
+        height: 60vh;
+    }
+
+    .yes-button {
+        left: 30%;
+    }
+
+    .no-button {
+        left: 70%;
+    }
+
+}
+
